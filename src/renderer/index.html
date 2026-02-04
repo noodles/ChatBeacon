@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
+  <title>ChatBeacon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="app-title">ChatBeacon</h1>
+      <div class="header-actions">
+        <button id="refresh-btn" class="icon-btn" title="Refresh now">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+        </button>
+        <button id="settings-btn" class="icon-btn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status bar -->
+    <div id="status-bar" class="status-bar">
+      <span id="poll-status" class="status-text">Loading...</span>
+    </div>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <!-- Accounts section -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Accounts</h2>
+          <button id="add-account-btn" class="btn btn-primary btn-sm">Add Account</button>
+        </div>
+        <div id="accounts-list" class="accounts-list">
+          <!-- Accounts will be rendered here -->
+        </div>
+        <div id="no-accounts" class="empty-state" style="display: none;">
+          <p>No accounts connected</p>
+          <p class="text-muted">Add a Google account to start receiving notifications</p>
+        </div>
+      </section>
+
+      <!-- Recent messages section -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Recent Messages</h2>
+        </div>
+        <div id="messages-list" class="messages-list">
+          <!-- Messages will be rendered here -->
+        </div>
+        <div id="no-messages" class="empty-state">
+          <p>No recent messages</p>
+          <p class="text-muted">New messages will appear here</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings modal -->
+    <div id="settings-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Settings</h2>
+          <button id="close-settings" class="icon-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <label class="setting-label">Polling Interval</label>
+            <select id="polling-interval" class="select">
+              <option value="15000">15 seconds</option>
+              <option value="30000">30 seconds</option>
+              <option value="60000">1 minute</option>
+              <option value="120000">2 minutes</option>
+              <option value="300000">5 minutes</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-checkbox">
+              <input type="checkbox" id="show-preview">
+              <span>Show message preview in notifications</span>
+            </label>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-checkbox">
+              <input type="checkbox" id="play-sound">
+              <span>Play notification sound</span>
+            </label>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-checkbox">
+              <input type="checkbox" id="quiet-hours-enabled">
+              <span>Enable quiet hours</span>
+            </label>
+          </div>
+
+          <div id="quiet-hours-config" class="setting-sub-group" style="display: none;">
+            <div class="time-range">
+              <div class="time-input">
+                <label>From</label>
+                <input type="time" id="quiet-start" value="22:00">
+              </div>
+              <div class="time-input">
+                <label>To</label>
+                <input type="time" id="quiet-end" value="08:00">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="save-settings" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

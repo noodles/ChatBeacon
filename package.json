@@ -1,0 +1,34 @@
+{
+  "name": "chatbeacon",
+  "version": "1.0.0",
+  "description": "Cross-platform desktop notification client for Google Chat",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "prebuild": "node scripts/copy-static.js",
+    "build": "tsc",
+    "postbuild": "node scripts/copy-static.js",
+    "watch": "tsc -w",
+    "start": "pnpm build && electron .",
+    "dev": "concurrently \"pnpm watch\" \"wait-on dist/main/index.js && electron .\"",
+    "pack": "electron-builder --dir",
+    "dist": "pnpm build && electron-builder",
+    "dist:mac": "pnpm build && electron-builder --mac",
+    "dist:win": "pnpm build && electron-builder --win",
+    "dist:linux": "pnpm build && electron-builder --linux"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "^5.3.3",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "google-auth-library": "^9.15.1",
+    "googleapis": "^131.0.0"
+  }
+}
